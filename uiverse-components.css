@@ -1,0 +1,578 @@
+/* ==========================================================================
+   Scoped Uiverse.io Components — Caffea Lumina (#FAF6F0 / #E8DED1 / #2B2420 / #C4643C / #7A8B6F)
+   All generic selectors renamed/scoped (.uv-*) to prevent global style leaks.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. Checkbox (Like Heart Toggle)
+   From Uiverse.io by SalladShooter - https://uiverse.io/SalladShooter/hot-rattlesnake-30
+   MIT License, Copyright (c) SalladShooter (SalladShooter)
+   -------------------------------------------------------------------------- */
+.uv-like {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 999px;
+  border: 1px solid rgba(43, 36, 32, 0.16);
+  background-color: #faf6f0;
+  cursor: pointer;
+  user-select: none;
+  flex-shrink: 0;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.uv-like:hover {
+  border-color: #c4643c;
+  background-color: #f5ebe0;
+}
+
+.uv-like__input {
+  position: absolute;
+  opacity: 0;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  cursor: pointer;
+}
+
+.uv-like__input:focus-visible + .uv-like__icon {
+  outline: 2px solid #c4643c;
+  outline-offset: 6px;
+  border-radius: 999px;
+}
+
+.uv-like__icon {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  pointer-events: none;
+}
+
+.uv-like__svg {
+  width: 22px;
+  height: 22px;
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.2s ease;
+}
+
+.uv-like__svg--outline {
+  fill: none;
+  stroke: #2b2420;
+  stroke-width: 1.8;
+}
+
+.uv-like__svg--filled {
+  position: absolute;
+  fill: #c4643c;
+  opacity: 0;
+  transform: scale(0.5);
+}
+
+.uv-like__input:checked + .uv-like__icon .uv-like__svg--outline {
+  opacity: 0;
+}
+
+.uv-like__input:checked + .uv-like__icon .uv-like__svg--filled {
+  opacity: 1;
+  transform: scale(1);
+  animation: uv-like-wiggle 0.48s ease both;
+}
+
+@keyframes uv-like-wiggle {
+  0% {
+    transform: scale(0.75) rotate(0deg);
+  }
+  25% {
+    transform: scale(1.22) rotate(-10deg);
+  }
+  55% {
+    transform: scale(1.12) rotate(10deg);
+  }
+  80% {
+    transform: scale(0.96) rotate(-4deg);
+  }
+  100% {
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   2. Form (Auth / Sign-in / Member Card — Google, Facebook & Email)
+   From Uiverse.io by D3OXY - https://uiverse.io/D3OXY/short-panther-37
+   MIT License, Copyright (c) https://uiverse.io/andrew-demchenk0/little-treefrog-9, D3OXY (Ishan)
+   -------------------------------------------------------------------------- */
+.uv-auth-form {
+  --uv-bg: #faf6f0;
+  --uv-ink: #2b2420;
+  --uv-muted: #5a4c44;
+  --uv-accent: #9e4824;
+  --uv-sub-bg: #e8ded1;
+
+  padding: 24px;
+  background-color: var(--uv-bg);
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: center;
+  gap: 16px;
+  border-radius: 14px;
+  border: 2px solid var(--uv-ink);
+  box-shadow: 0 14px 32px rgba(43, 36, 32, 0.12);
+}
+
+.uv-auth-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 400;
+  color: var(--uv-ink);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.uv-auth-title span {
+  font-family: var(--font-sans);
+  font-size: 0.94rem;
+  color: var(--uv-muted);
+}
+
+.uv-auth-oauth-btn {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 14px;
+  border-radius: 8px;
+  border: 2px solid var(--uv-ink);
+  background-color: var(--uv-bg);
+  box-shadow: 0 4px 10px rgba(43, 36, 32, 0.08);
+  font-size: 0.95rem;
+  color: var(--uv-ink);
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  z-index: 1;
+  transition: color 0.28s ease, border-color 0.28s ease;
+}
+
+.uv-auth-oauth-btn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 0;
+  background-color: var(--uv-ink);
+  z-index: -1;
+  transition: width 0.28s ease;
+}
+
+.uv-auth-oauth-btn[data-oauth-provider="Facebook"]::before {
+  background-color: #1877f2;
+}
+
+.uv-auth-oauth-btn:hover,
+.uv-auth-oauth-btn:focus-visible {
+  color: var(--uv-bg);
+}
+
+.uv-auth-oauth-btn[data-oauth-provider="Facebook"]:hover,
+.uv-auth-oauth-btn[data-oauth-provider="Facebook"]:focus-visible {
+  border-color: #1877f2;
+}
+
+.uv-auth-oauth-btn:hover::before,
+.uv-auth-oauth-btn:focus-visible::before {
+  width: 100%;
+}
+
+.uv-auth-icon {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+}
+
+.uv-auth-separator {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--uv-muted);
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+}
+
+.uv-auth-separator > div {
+  flex: 1;
+  height: 2px;
+  border-radius: 4px;
+  background-color: rgba(43, 36, 32, 0.24);
+}
+
+.uv-auth-input {
+  width: 100%;
+  min-height: 44px;
+  border-radius: 8px;
+  border: 2px solid var(--uv-ink);
+  background-color: var(--uv-sub-bg);
+  padding: 10px 12px;
+  font-size: 0.95rem;
+  color: var(--uv-ink);
+  caret-color: var(--uv-accent);
+}
+
+.uv-auth-input::placeholder {
+  color: var(--uv-muted);
+  opacity: 0.9;
+}
+
+.uv-auth-submit {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 46px;
+  padding: 10px 16px;
+  border-radius: 8px;
+  border: 2px solid var(--uv-ink);
+  background-color: var(--uv-accent);
+  color: #faf6f0;
+  font-size: 0.96rem;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  z-index: 1;
+  transition: color 0.28s ease;
+}
+
+.uv-auth-submit::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 0;
+  background-color: var(--uv-ink);
+  z-index: -1;
+  transition: width 0.28s ease;
+}
+
+.uv-auth-submit:hover,
+.uv-auth-submit:focus-visible {
+  color: #faf6f0;
+}
+
+.uv-auth-submit:hover::before,
+.uv-auth-submit:focus-visible::before {
+  width: 100%;
+}
+
+/* --------------------------------------------------------------------------
+   3. Tooltip (Social Icons with Slide Fill & Tooltip — Facebook, LinkedIn, Instagram, YouTube)
+   From Uiverse.io by wilsondesouza - https://uiverse.io/wilsondesouza/brave-earwig-75
+   MIT License, Copyright (c) PriyanshuGupta28 (Priyanshu Gupta), wilsondesouza (Wilson Souza)
+   -------------------------------------------------------------------------- */
+.uv-social-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.uv-social-item {
+  position: relative;
+}
+
+.uv-social-tooltip {
+  position: absolute;
+  top: -30px;
+  left: 50%;
+  transform: translateX(-50%);
+  color: #faf6f0;
+  padding: 6px 10px;
+  border-radius: 6px;
+  opacity: 0;
+  visibility: hidden;
+  font-size: 0.78rem;
+  white-space: nowrap;
+  pointer-events: none;
+  transition: opacity 0.28s ease, top 0.28s ease, visibility 0.28s ease;
+}
+
+.uv-social-item:hover .uv-social-tooltip,
+.uv-social-item:focus-within .uv-social-tooltip {
+  opacity: 1;
+  visibility: visible;
+  top: -46px;
+}
+
+.uv-social-link {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  color: #faf6f0;
+  background-color: #3a312c;
+  border: 1px solid rgba(250, 246, 240, 0.22);
+  text-decoration: none;
+  transition: color 0.3s ease, border-color 0.3s ease;
+}
+
+.uv-social-link svg {
+  position: relative;
+  z-index: 1;
+  width: 20px;
+  height: 20px;
+}
+
+.uv-social-link:hover,
+.uv-social-link:focus-visible {
+  color: #faf6f0;
+  border-color: transparent;
+}
+
+.uv-social-filled {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  height: 0;
+  transition: height 0.3s ease;
+}
+
+.uv-social-link:hover .uv-social-filled,
+.uv-social-link:focus-visible .uv-social-filled {
+  height: 100%;
+}
+
+.uv-social-link[data-social="facebook"] .uv-social-filled,
+.uv-social-link[data-social="facebook"] ~ .uv-social-tooltip {
+  background-color: #1877f2;
+}
+
+.uv-social-link[data-social="linkedin"] .uv-social-filled,
+.uv-social-link[data-social="linkedin"] ~ .uv-social-tooltip {
+  background-color: #0a66c2;
+}
+
+.uv-social-link[data-social="instagram"] .uv-social-filled,
+.uv-social-link[data-social="instagram"] ~ .uv-social-tooltip {
+  background: linear-gradient(45deg, #b54e28, #c4643c, #d98254);
+}
+
+.uv-social-link[data-social="youtube"] .uv-social-filled,
+.uv-social-link[data-social="youtube"] ~ .uv-social-tooltip {
+  background-color: #c4302b;
+}
+
+/* --------------------------------------------------------------------------
+   4. Scoped Action Buttons (Lift & Tactile Offset Push)
+   From Uiverse.io by cssbuttons-io - https://uiverse.io/cssbuttons-io/stale-rattlesnake-87
+   MIT License, Copyright (c) cssbuttons-io (cssbuttons.io)
+   -------------------------------------------------------------------------- */
+.uv-btn-lift {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 13px 28px;
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: #faf6f0;
+  background-color: #9e4824;
+  border: none;
+  border-radius: 45px;
+  box-shadow: 0 8px 18px rgba(43, 36, 32, 0.16);
+  transition: transform 0.3s ease, background-color 0.3s ease, box-shadow 0.3s ease, color 0.3s ease;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.uv-btn-lift:hover {
+  background-color: #2b2420;
+  box-shadow: 0 15px 24px rgba(196, 100, 60, 0.32);
+  color: #faf6f0;
+  transform: translateY(-7px);
+}
+
+.uv-btn-lift:active {
+  transform: translateY(-1px);
+}
+
+/* From Uiverse.io by Voxybuns - https://uiverse.io/Voxybuns/lucky-fireant-71 */
+/* MIT License, Copyright (c) Voxybuns */
+.uv-btn-push {
+  --uv-push-radius: 10px;
+  --uv-push-color: #9e4824;
+  --uv-push-outline: #2b2420;
+
+  display: inline-block;
+  font-size: 0.96rem;
+  border: none;
+  cursor: pointer;
+  border-radius: var(--uv-push-radius);
+  background: var(--uv-push-outline);
+  padding: 0;
+}
+
+.uv-btn-push__top {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  border: 2px solid var(--uv-push-outline);
+  border-radius: var(--uv-push-radius);
+  padding: 11px 20px;
+  min-height: 44px;
+  background: var(--uv-push-color);
+  color: #faf6f0;
+  transform: translateY(-0.2em);
+  transition: transform 0.14s ease, background-color 0.2s ease;
+  white-space: nowrap;
+}
+
+.uv-btn-push:hover .uv-btn-push__top {
+  transform: translateY(-0.33em);
+}
+
+.uv-btn-push:active .uv-btn-push__top {
+  transform: translateY(0);
+}
+
+/* --------------------------------------------------------------------------
+   5. Radio (5-Star Rating with Particles/Glow)
+   From Uiverse.io by elijahgummer - https://uiverse.io/elijahgummer/young-horse-7
+   MIT License, Copyright (c) elijahgummer (Elijah W Gummer)
+   -------------------------------------------------------------------------- */
+.uv-star-rating {
+  display: inline-flex;
+  flex-direction: row-reverse;
+  justify-content: flex-end;
+  gap: 6px;
+}
+
+.uv-star-input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+  pointer-events: none;
+}
+
+.uv-star-label {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  cursor: pointer;
+  color: rgba(43, 36, 32, 0.28);
+  transition: transform 0.2s ease, color 0.2s ease, filter 0.2s ease;
+}
+
+.uv-star-svg {
+  width: 30px;
+  height: 30px;
+  fill: currentColor;
+}
+
+.uv-star-input:focus-visible + .uv-star-label {
+  outline: 2px solid #c4643c;
+  outline-offset: 2px;
+  border-radius: 8px;
+}
+
+.uv-star-label:hover,
+.uv-star-label:hover ~ .uv-star-label,
+.uv-star-input:checked ~ .uv-star-label {
+  color: #c4643c;
+  filter: drop-shadow(0 4px 10px rgba(196, 100, 60, 0.34));
+}
+
+.uv-star-input:checked + .uv-star-label {
+  animation: uv-star-pop 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.uv-star-input:checked + .uv-star-label::before,
+.uv-star-input:checked + .uv-star-label::after {
+  content: "";
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: #7a8b6f;
+  pointer-events: none;
+  animation: uv-star-spark 0.55s ease-out forwards;
+}
+
+.uv-star-input:checked + .uv-star-label::before {
+  top: 2px;
+  left: 4px;
+}
+
+.uv-star-input:checked + .uv-star-label::after {
+  bottom: 2px;
+  right: 4px;
+  background-color: #c4643c;
+}
+
+@keyframes uv-star-pop {
+  0% {
+    transform: scale(0.85);
+  }
+  50% {
+    transform: scale(1.24);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes uv-star-spark {
+  0% {
+    opacity: 1;
+    transform: scale(0.6) translate(0, 0);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.4) translate(-6px, -8px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .uv-like__input:checked + .uv-like__icon .uv-like__svg--filled,
+  .uv-star-input:checked + .uv-star-label,
+  .uv-star-input:checked + .uv-star-label::before,
+  .uv-star-input:checked + .uv-star-label::after {
+    animation: none !important;
+  }
+
+  .uv-btn-lift,
+  .uv-btn-push__top,
+  .uv-social-filled,
+  .uv-social-tooltip,
+  .uv-auth-oauth-btn::before,
+  .uv-auth-submit::before {
+    transition: none !important;
+  }
+
+  .uv-btn-lift:hover,
+  .uv-btn-push:hover .uv-btn-push__top {
+    transform: none !important;
+  }
+}

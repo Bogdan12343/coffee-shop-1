@@ -1,0 +1,1329 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Caffea Lumina — Artisanal Coffee House &amp; Roastery</title>
+    <meta
+      name="description"
+      content="Caffea Lumina is an artisanal coffee house and small-batch roastery serving washed single origins, honey-cinnamon espresso, and sunlit hospitality."
+    />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none'%3E%3Ccircle cx='12' cy='12' r='10' fill='%23FAF6F0' stroke='%23C4643C' stroke-width='2'/%3E%3Cpath d='M12 5.5v13M7 8.5l10 7M17 8.5l-10 7' stroke='%237A8B6F' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E"
+    />
+
+    <link rel="stylesheet" href="./assets/fonts/gambarino/gambarino.css" />
+    <link rel="stylesheet" href="../node_modules/lenis/dist/lenis.css" />
+    <link rel="stylesheet" href="./uiverse-components.css" />
+    <link rel="stylesheet" href="./styles.css" />
+
+    <script type="importmap">
+      {
+        "imports": {
+          "gsap": "../node_modules/gsap/index.js",
+          "gsap/Draggable": "../node_modules/gsap/Draggable.js",
+          "gsap/Flip": "../node_modules/gsap/Flip.js",
+          "gsap/InertiaPlugin": "../node_modules/gsap/InertiaPlugin.js",
+          "gsap/Observer": "../node_modules/gsap/Observer.js",
+          "gsap/ScrollTrigger": "../node_modules/gsap/ScrollTrigger.js",
+          "gsap/ScrollSmoother": "../node_modules/gsap/ScrollSmoother.js",
+          "gsap/ScrollToPlugin": "../node_modules/gsap/ScrollToPlugin.js",
+          "gsap/SplitText": "../node_modules/gsap/SplitText.js",
+          "lenis": "../node_modules/lenis/dist/lenis.mjs",
+          "lenis/dist/lenis.css": "./lenis-css-shim.js"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
+    <div class="scroll-progress-bar" aria-hidden="true">
+      <div class="scroll-progress-fill" id="scroll-progress-fill"></div>
+    </div>
+
+    <!-- Floating Pill Header with Underline Slide-In Nav -->
+    <header class="pill-header-wrap" id="site-header">
+      <div class="pill-header">
+        <a class="brand-mark" href="#hero" data-gsap-scroll>
+          <span class="brand-badge" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+              <circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="1.8" />
+              <path d="M12 5.5v13M7 9l10 6M17 9l-10 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+            </svg>
+          </span>
+          <span class="brand-name">Caffea Lumina</span>
+        </a>
+
+        <nav class="pill-nav" id="primary-nav" aria-label="Primary navigation">
+          <a href="#menu" data-gsap-scroll data-nav-section="menu">Menu</a>
+          <a href="#craft" data-gsap-scroll data-nav-section="craft">Craft</a>
+          <a href="#reviews" data-gsap-scroll data-nav-section="reviews">Reviews</a>
+          <a href="#visit" data-gsap-scroll data-nav-section="visit">Visit</a>
+        </nav>
+
+        <div class="pill-actions">
+          <button
+            type="button"
+            class="btn-pill-cta"
+            id="header-order-btn"
+            aria-haspopup="dialog"
+            aria-controls="order-drawer"
+            aria-expanded="false"
+          >
+            Order Now
+          </button>
+
+          <button
+            type="button"
+            class="btn-mobile-menu"
+            id="mobile-menu-btn"
+            aria-label="Toggle navigation menu"
+            aria-controls="primary-nav"
+            aria-expanded="false"
+          >
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <line x1="3" y1="6.5" x2="17" y2="6.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+              <line x1="3" y1="13.5" x2="17" y2="13.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="main-content">
+      <!-- 1. Two-Column Hero + side-rays.js + Image Hover Zoom -->
+      <section id="hero" class="hero-section" aria-labelledby="hero-heading" data-gesture-mood="morning-calm">
+        <div id="hero-rays" class="hero-rays-stage" aria-hidden="true"></div>
+        <div class="hero-contrast-veil" aria-hidden="true"></div>
+
+        <div class="cl-container hero-grid">
+          <div class="hero-copy-col">
+            <span class="sage-pill-badge" data-animate="hero">
+              <span class="sage-dot" aria-hidden="true"></span>
+              <span>Small-Batch Micro-Roastery · Open 07:30</span>
+            </span>
+
+            <h1 id="hero-heading" class="hero-title" data-kinetic-split data-kinetic-immediate>
+              Warm Sunlit Cups&nbsp;&amp;
+              <span class="text-terracotta">Single-Origin Roasts</span>
+            </h1>
+
+            <p class="hero-lead" data-animate="hero">
+              Hand-poured washed Ethiopian florals, wildflower honey cortados, and freshly roasted whole beans inside
+              our sunlit limestone courtyard.
+            </p>
+
+            <!-- Horizontal Quick-Filter & Order Bar -->
+            <form class="quick-bar" id="hero-quick-bar" data-animate="hero">
+              <div class="quick-field">
+                <label for="quick-drink">Drink / Bean</label>
+                <select id="quick-drink" name="category">
+                  <option value="all">All Roasts</option>
+                  <option value="espresso">Espresso Blends</option>
+                  <option value="filter">Single Origin</option>
+                  <option value="cold">Cold &amp; Signature</option>
+                  <option value="beans">Whole Bean Bags</option>
+                </select>
+              </div>
+
+              <div class="quick-field">
+                <label for="quick-prep">Prep / Time</label>
+                <select id="quick-prep" name="prep">
+                  <option value="08:30 AM">08:30 AM</option>
+                  <option value="10:00 AM" selected>10:00 AM</option>
+                  <option value="01:30 PM">01:30 PM</option>
+                  <option value="Whole Bean">Whole Bean Bag</option>
+                </select>
+              </div>
+
+              <div class="quick-field">
+                <label for="quick-size">Size / Guests</label>
+                <select id="quick-size" name="size">
+                  <option value="1 Cup">1 Cup</option>
+                  <option value="2 Cups" selected>2 Cups</option>
+                  <option value="4 Guests">4 Guests</option>
+                </select>
+              </div>
+
+              <!-- From Uiverse.io by Voxybuns - https://uiverse.io/Voxybuns/lucky-fireant-71 -->
+              <!-- MIT License, Copyright (c) Voxybuns -->
+              <button type="submit" class="uv-btn-push" id="quick-order-btn">
+                <span class="uv-btn-push__top">Order Now</span>
+              </button>
+            </form>
+
+            <!-- 3-Metric Row -->
+            <dl class="hero-metrics" data-animate="hero">
+              <div class="metric-item">
+                <dt>Single Origins</dt>
+                <dd>38+</dd>
+              </div>
+              <div class="metric-item">
+                <dt>Cups Served</dt>
+                <dd>12K+</dd>
+              </div>
+              <div class="metric-item">
+                <dt>Guest Rating</dt>
+                <dd>4.9</dd>
+              </div>
+            </dl>
+          </div>
+
+          <!-- Right Column: 2x2 Photo Collage + Floating Preview with Image Hover Zoom -->
+          <div class="hero-media-col" data-animate="hero">
+            <div class="collage-grid">
+              <figure class="collage-tile">
+                <img
+                  src="./assets/hero-pourover.jpg"
+                  alt="Fluted glass V60 pour-over brewing golden filter coffee in morning sunlight"
+                  width="640"
+                  height="480"
+                />
+              </figure>
+              <figure class="collage-tile">
+                <img
+                  src="./assets/hero-espresso.jpg"
+                  alt="Double espresso with rich crema in a handmade ceramic cup"
+                  width="640"
+                  height="480"
+                />
+              </figure>
+              <figure class="collage-tile">
+                <img
+                  src="./assets/hero-beans.jpg"
+                  alt="Light-medium roasted specialty whole coffee beans in a copper cooling tray"
+                  width="640"
+                  height="480"
+                />
+              </figure>
+              <figure class="collage-tile">
+                <img
+                  src="./assets/hero-interior.jpg"
+                  alt="Sunlit Caffea Lumina coffee bar with pale oak counter and travertine wall"
+                  width="640"
+                  height="480"
+                />
+              </figure>
+            </div>
+
+            <aside class="hero-float-card" id="hero-float-card" aria-label="Roast of the week">
+              <div class="float-thumb">
+                <img
+                  src="./assets/menu-guji.jpg"
+                  alt="Ethiopia Guji Lot 14 pour-over carafe"
+                  width="120"
+                  height="120"
+                />
+              </div>
+              <div class="float-copy">
+                <span class="float-badge">Roast of the Week</span>
+                <strong class="float-title">Ethiopia Guji — Lot 14</strong>
+                <span class="float-notes">Bergamot blossom, white peach &amp; raw cane sweetness</span>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. Expanded Coffee & Roastery Catalog (8 Products across 4 Categories) -->
+      <section id="menu" class="menu-section" aria-labelledby="menu-heading">
+        <div class="cl-container">
+          <div class="menu-header">
+            <div>
+              <h2 id="menu-heading" class="section-heading" data-kinetic-split>
+                Signature Pour-Overs &amp; <span class="text-terracotta">House Roasts</span>
+              </h2>
+              <p class="section-subcopy" data-animate="reveal">
+                Roasted in small 12kg air-roast batches across espresso blends, washed single origins, cold infusions,
+                and sealed whole-bean bags.
+              </p>
+            </div>
+
+            <button type="button" class="cl-arrow-btn" id="menu-toggle-all-btn" aria-expanded="false">
+              <span class="cl-arrow-btn__disc" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                  <path d="M6 3.5l4.5 4.5L6 12.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </span>
+              <span class="cl-arrow-btn__label" id="menu-toggle-label">Show All Roasts</span>
+            </button>
+          </div>
+
+          <div class="menu-filter-bar" role="group" aria-label="Filter menu items">
+            <button type="button" class="filter-chip" data-filter="all" aria-pressed="true">All Roasts (8)</button>
+            <button type="button" class="filter-chip" data-filter="espresso" aria-pressed="false">Espresso Blends</button>
+            <button type="button" class="filter-chip" data-filter="filter" aria-pressed="false">Single Origin</button>
+            <button type="button" class="filter-chip" data-filter="cold" aria-pressed="false">Cold &amp; Signature</button>
+            <button type="button" class="filter-chip" data-filter="beans" aria-pressed="false">Whole Bean Bags</button>
+            <button type="button" class="filter-chip" data-filter="saved" aria-pressed="false">
+              Favorites (<span id="saved-count">0</span>)
+            </button>
+          </div>
+
+          <div class="menu-grid" id="menu-grid" data-animate="stagger">
+            <!-- Featured 1 -->
+            <article class="menu-card" data-category="filter" data-item-id="guji" data-featured="true" data-animate-item>
+              <div class="card-media">
+                <img
+                  src="./assets/menu-guji.jpg"
+                  alt="Ethiopia Guji pour-over carafe beside a white stoneware cup"
+                  width="640"
+                  height="480"
+                  loading="lazy"
+                />
+                <span class="card-origin-badge">Ethiopia · Washed</span>
+                <span class="card-rating-badge" aria-label="Rated 4.9 out of 5">
+                  <svg width="13" height="13" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                    <path d="M8 1.4l2.06 4.18 4.61.67-3.33 3.25.79 4.59L8 11.92l-4.13 2.17.79-4.59L1.33 6.25l4.61-.67L8 1.4z" />
+                  </svg>
+                  4.9
+                </span>
+              </div>
+              <div class="card-body">
+                <h3 class="card-title">Ethiopia Guji Pour-Over</h3>
+                <p class="card-desc">Bergamot blossom, yellow nectarine, and crisp honeyed jasmine finish.</p>
+                <div class="card-footer">
+                  <div class="card-price-group">
+                    <span class="card-price">$6.50</span>
+                    <span class="card-format">250ml Carafe</span>
+                  </div>
+                  <div class="card-footer-actions">
+                    <button type="button" class="btn-card-select" data-quick-select="Ethiopia Guji Pour-Over">Quick Add</button>
+                    <!-- From Uiverse.io by SalladShooter - https://uiverse.io/SalladShooter/hot-rattlesnake-30 -->
+                    <!-- MIT License, Copyright (c) SalladShooter (SalladShooter) -->
+                    <label class="uv-like" aria-label="Favorite Ethiopia Guji Pour-Over">
+                      <input type="checkbox" class="uv-like__input" data-like-id="guji" />
+                      <span class="uv-like__icon" aria-hidden="true">
+                        <svg class="uv-like__svg uv-like__svg--outline" viewBox="0 0 24 24">
+                          <path d="M12 20.5s-7.5-4.7-9.2-9.2C1.5 7.9 3.8 4.5 7.3 4.5c2 0 3.7 1.1 4.7 2.6 1-1.5 2.7-2.6 4.7-2.6 3.5 0 5.8 3.4 4.5 6.8-1.7 4.5-9.2 9.2-9.2 9.2z" />
+                        </svg>
+                        <svg class="uv-like__svg uv-like__svg--filled" viewBox="0 0 24 24">
+                          <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+                        </svg>
+                      </span>
+                    </label>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <!-- Featured 2 -->
+            <article class="menu-card" data-category="espresso" data-item-id="cortado" data-featured="true" data-animate-item>
+              <div class="card-media">
+                <img
+                  src="./assets/menu-cortado.jpg"
+                  alt="Honey cinnamon cortado in a fluted glass on a pale oak coaster"
+                  width="640"
+                  height="480"
+                  loading="lazy"
+                />
+                <span class="card-origin-badge">Colombia · Double</span>
+                <span class="card-rating-badge" aria-label="Rated 4.8 out of 5">
+                  <svg width="13" height="13" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                    <path d="M8 1.4l2.06 4.18 4.61.67-3.33 3.25.79 4.59L8 11.92l-4.13 2.17.79-4.59L1.33 6.25l4.61-.67L8 1.4z" />
+                  </svg>
+                  4.8
+                </span>
+              </div>
+              <div class="card-body">
+                <h3 class="card-title">Honey Cinnamon Cortado</h3>
+                <p class="card-desc">Silky microfoam folded over wildflower blossom honey and Ceylon spice.</p>
+                <div class="card-footer">
+                  <div class="card-price-group">
+                    <span class="card-price">$5.75</span>
+                    <span class="card-format">135ml Glass</span>
+                  </div>
+                  <div class="card-footer-actions">
+                    <button type="button" class="btn-card-select" data-quick-select="Honey Cinnamon Cortado">Quick Add</button>
+                    <!-- From Uiverse.io by SalladShooter - https://uiverse.io/SalladShooter/hot-rattlesnake-30 -->
+                    <!-- MIT License, Copyright (c) SalladShooter (SalladShooter) -->
+                    <label class="uv-like" aria-label="Favorite Honey Cinnamon Cortado">
+                      <input type="checkbox" class="uv-like__input" data-like-id="cortado" />
+                      <span class="uv-like__icon" aria-hidden="true">
+                        <svg class="uv-like__svg uv-like__svg--outline" viewBox="0 0 24 24">
+                          <path d="M12 20.5s-7.5-4.7-9.2-9.2C1.5 7.9 3.8 4.5 7.3 4.5c2 0 3.7 1.1 4.7 2.6 1-1.5 2.7-2.6 4.7-2.6 3.5 0 5.8 3.4 4.5 6.8-1.7 4.5-9.2 9.2-9.2 9.2z" />
+                        </svg>
+                        <svg class="uv-like__svg uv-like__svg--filled" viewBox="0 0 24 24">
+                          <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+                        </svg>
+                      </span>
+                    </label>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <!-- Featured 3 -->
+            <article class="menu-card" data-category="cold" data-item-id="tonic" data-featured="true" data-animate-item>
+              <div class="card-media">
+                <img
+                  src="./assets/menu-tonic.jpg"
+                  alt="Tall glass of iced espresso yuzu tonic with crystal ice and citrus twist"
+                  width="640"
+                  height="480"
+                  loading="lazy"
+                />
+                <span class="card-origin-badge">Kenya · Sparkling</span>
+                <span class="card-rating-badge" aria-label="Rated 4.9 out of 5">
+                  <svg width="13" height="13" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                    <path d="M8 1.4l2.06 4.18 4.61.67-3.33 3.25.79 4.59L8 11.92l-4.13 2.17.79-4.59L1.33 6.25l4.61-.67L8 1.4z" />
+                  </svg>
+                  4.9
+                </span>
+              </div>
+              <div class="card-body">
+                <h3 class="card-title">Iced Espresso Yuzu Tonic</h3>
+                <p class="card-desc">Bright blackcurrant espresso layered over botanical tonic and fresh yuzu peel.</p>
+                <div class="card-footer">
+                  <div class="card-price-group">
+                    <span class="card-price">$6.75</span>
+                    <span class="card-format">320ml Highball</span>
+                  </div>
+                  <div class="card-footer-actions">
+                    <button type="button" class="btn-card-select" data-quick-select="Iced Espresso Yuzu Tonic">Quick Add</button>
+                    <!-- From Uiverse.io by SalladShooter - https://uiverse.io/SalladShooter/hot-rattlesnake-30 -->
+                    <!-- MIT License, Copyright (c) SalladShooter (SalladShooter) -->
+                    <label class="uv-like" aria-label="Favorite Iced Espresso Yuzu Tonic">
+                      <input type="checkbox" class="uv-like__input" data-like-id="tonic" />
+                      <span class="uv-like__icon" aria-hidden="true">
+                        <svg class="uv-like__svg uv-like__svg--outline" viewBox="0 0 24 24">
+                          <path d="M12 20.5s-7.5-4.7-9.2-9.2C1.5 7.9 3.8 4.5 7.3 4.5c2 0 3.7 1.1 4.7 2.6 1-1.5 2.7-2.6 4.7-2.6 3.5 0 5.8 3.4 4.5 6.8-1.7 4.5-9.2 9.2-9.2 9.2z" />
+                        </svg>
+                        <svg class="uv-like__svg uv-like__svg--filled" viewBox="0 0 24 24">
+                          <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+                        </svg>
+                      </span>
+                    </label>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <!-- Featured 4 -->
+            <article class="menu-card" data-category="espresso" data-item-id="cardamom" data-featured="true" data-animate-item>
+              <div class="card-media">
+                <img
+                  src="./assets/menu-cardamom.jpg"
+                  alt="Handmade stoneware mug of cardamom velvet oat latte"
+                  width="640"
+                  height="480"
+                  loading="lazy"
+                />
+                <span class="card-origin-badge">Guatemala · Oat</span>
+                <span class="card-rating-badge" aria-label="Rated 4.9 out of 5">
+                  <svg width="13" height="13" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                    <path d="M8 1.4l2.06 4.18 4.61.67-3.33 3.25.79 4.59L8 11.92l-4.13 2.17.79-4.59L1.33 6.25l4.61-.67L8 1.4z" />
+                  </svg>
+                  4.9
+                </span>
+              </div>
+              <div class="card-body">
+                <h3 class="card-title">Cardamom Velvet Oat Latte</h3>
+                <p class="card-desc">Freshly cracked green cardamom infused into roasted caramel espresso.</p>
+                <div class="card-footer">
+                  <div class="card-price-group">
+                    <span class="card-price">$6.25</span>
+                    <span class="card-format">240ml Stoneware</span>
+                  </div>
+                  <div class="card-footer-actions">
+                    <button type="button" class="btn-card-select" data-quick-select="Cardamom Velvet Oat Latte">Quick Add</button>
+                    <!-- From Uiverse.io by SalladShooter - https://uiverse.io/SalladShooter/hot-rattlesnake-30 -->
+                    <!-- MIT License, Copyright (c) SalladShooter (SalladShooter) -->
+                    <label class="uv-like" aria-label="Favorite Cardamom Velvet Oat Latte">
+                      <input type="checkbox" class="uv-like__input" data-like-id="cardamom" />
+                      <span class="uv-like__icon" aria-hidden="true">
+                        <svg class="uv-like__svg uv-like__svg--outline" viewBox="0 0 24 24">
+                          <path d="M12 20.5s-7.5-4.7-9.2-9.2C1.5 7.9 3.8 4.5 7.3 4.5c2 0 3.7 1.1 4.7 2.6 1-1.5 2.7-2.6 4.7-2.6 3.5 0 5.8 3.4 4.5 6.8-1.7 4.5-9.2 9.2-9.2 9.2z" />
+                        </svg>
+                        <svg class="uv-like__svg uv-like__svg--filled" viewBox="0 0 24 24">
+                          <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+                        </svg>
+                      </span>
+                    </label>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <!-- Expanded 5 -->
+            <article class="menu-card" data-category="filter" data-item-id="nyeri" hidden>
+              <div class="card-media">
+                <img
+                  src="./assets/hero-pourover.jpg"
+                  alt="Kenya Nyeri V60 flight brewed into a clear glass server"
+                  width="640"
+                  height="480"
+                  loading="lazy"
+                />
+                <span class="card-origin-badge">Kenya · AA Washed</span>
+                <span class="card-rating-badge" aria-label="Rated 4.9 out of 5">
+                  <svg width="13" height="13" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                    <path d="M8 1.4l2.06 4.18 4.61.67-3.33 3.25.79 4.59L8 11.92l-4.13 2.17.79-4.59L1.33 6.25l4.61-.67L8 1.4z" />
+                  </svg>
+                  4.9
+                </span>
+              </div>
+              <div class="card-body">
+                <h3 class="card-title">Kenya Nyeri V60 Flight</h3>
+                <p class="card-desc">Red currant, ruby grapefruit zest, and crisp cane-sugar clarity.</p>
+                <div class="card-footer">
+                  <div class="card-price-group">
+                    <span class="card-price">$7.25</span>
+                    <span class="card-format">300ml Server</span>
+                  </div>
+                  <div class="card-footer-actions">
+                    <button type="button" class="btn-card-select" data-quick-select="Kenya Nyeri V60 Flight">Quick Add</button>
+                    <!-- From Uiverse.io by SalladShooter - https://uiverse.io/SalladShooter/hot-rattlesnake-30 -->
+                    <!-- MIT License, Copyright (c) SalladShooter (SalladShooter) -->
+                    <label class="uv-like" aria-label="Favorite Kenya Nyeri V60 Flight">
+                      <input type="checkbox" class="uv-like__input" data-like-id="nyeri" />
+                      <span class="uv-like__icon" aria-hidden="true">
+                        <svg class="uv-like__svg uv-like__svg--outline" viewBox="0 0 24 24">
+                          <path d="M12 20.5s-7.5-4.7-9.2-9.2C1.5 7.9 3.8 4.5 7.3 4.5c2 0 3.7 1.1 4.7 2.6 1-1.5 2.7-2.6 4.7-2.6 3.5 0 5.8 3.4 4.5 6.8-1.7 4.5-9.2 9.2-9.2 9.2z" />
+                        </svg>
+                        <svg class="uv-like__svg uv-like__svg--filled" viewBox="0 0 24 24">
+                          <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+                        </svg>
+                      </span>
+                    </label>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <!-- Expanded 6 -->
+            <article class="menu-card" data-category="espresso" data-item-id="crema" hidden>
+              <div class="card-media">
+                <img
+                  src="./assets/hero-espresso.jpg"
+                  alt="Velvet Crema house double espresso in ceramic demitasse"
+                  width="640"
+                  height="480"
+                  loading="lazy"
+                />
+                <span class="card-origin-badge">House Blend · Double</span>
+                <span class="card-rating-badge" aria-label="Rated 4.8 out of 5">
+                  <svg width="13" height="13" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                    <path d="M8 1.4l2.06 4.18 4.61.67-3.33 3.25.79 4.59L8 11.92l-4.13 2.17.79-4.59L1.33 6.25l4.61-.67L8 1.4z" />
+                  </svg>
+                  4.8
+                </span>
+              </div>
+              <div class="card-body">
+                <h3 class="card-title">Velvet Crema House Double</h3>
+                <p class="card-desc">Roasted hazelnut, dark cacao nibs, and syrupy brown-butter mouthfeel.</p>
+                <div class="card-footer">
+                  <div class="card-price-group">
+                    <span class="card-price">$4.50</span>
+                    <span class="card-format">60ml Demitasse</span>
+                  </div>
+                  <div class="card-footer-actions">
+                    <button type="button" class="btn-card-select" data-quick-select="Velvet Crema House Double">Quick Add</button>
+                    <!-- From Uiverse.io by SalladShooter - https://uiverse.io/SalladShooter/hot-rattlesnake-30 -->
+                    <!-- MIT License, Copyright (c) SalladShooter (SalladShooter) -->
+                    <label class="uv-like" aria-label="Favorite Velvet Crema House Double">
+                      <input type="checkbox" class="uv-like__input" data-like-id="crema" />
+                      <span class="uv-like__icon" aria-hidden="true">
+                        <svg class="uv-like__svg uv-like__svg--outline" viewBox="0 0 24 24">
+                          <path d="M12 20.5s-7.5-4.7-9.2-9.2C1.5 7.9 3.8 4.5 7.3 4.5c2 0 3.7 1.1 4.7 2.6 1-1.5 2.7-2.6 4.7-2.6 3.5 0 5.8 3.4 4.5 6.8-1.7 4.5-9.2 9.2-9.2 9.2z" />
+                        </svg>
+                        <svg class="uv-like__svg uv-like__svg--filled" viewBox="0 0 24 24">
+                          <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+                        </svg>
+                      </span>
+                    </label>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <!-- Expanded 7 -->
+            <article class="menu-card" data-category="cold" data-item-id="cascara" hidden>
+              <div class="card-media">
+                <img
+                  src="./assets/hero-interior.jpg"
+                  alt="Cold steeped cascara botanical spritz on sunlit stone bar"
+                  width="640"
+                  height="480"
+                  loading="lazy"
+                />
+                <span class="card-origin-badge">Panama · Cold Brew</span>
+                <span class="card-rating-badge" aria-label="Rated 4.9 out of 5">
+                  <svg width="13" height="13" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                    <path d="M8 1.4l2.06 4.18 4.61.67-3.33 3.25.79 4.59L8 11.92l-4.13 2.17.79-4.59L1.33 6.25l4.61-.67L8 1.4z" />
+                  </svg>
+                  4.9
+                </span>
+              </div>
+              <div class="card-body">
+                <h3 class="card-title">Cold Steeped Cascara Spritz</h3>
+                <p class="card-desc">Sun-dried coffee cherry infusion over hibiscus ice and sparkling spring water.</p>
+                <div class="card-footer">
+                  <div class="card-price-group">
+                    <span class="card-price">$6.50</span>
+                    <span class="card-format">320ml Highball</span>
+                  </div>
+                  <div class="card-footer-actions">
+                    <button type="button" class="btn-card-select" data-quick-select="Cold Steeped Cascara Spritz">Quick Add</button>
+                    <!-- From Uiverse.io by SalladShooter - https://uiverse.io/SalladShooter/hot-rattlesnake-30 -->
+                    <!-- MIT License, Copyright (c) SalladShooter (SalladShooter) -->
+                    <label class="uv-like" aria-label="Favorite Cold Steeped Cascara Spritz">
+                      <input type="checkbox" class="uv-like__input" data-like-id="cascara" />
+                      <span class="uv-like__icon" aria-hidden="true">
+                        <svg class="uv-like__svg uv-like__svg--outline" viewBox="0 0 24 24">
+                          <path d="M12 20.5s-7.5-4.7-9.2-9.2C1.5 7.9 3.8 4.5 7.3 4.5c2 0 3.7 1.1 4.7 2.6 1-1.5 2.7-2.6 4.7-2.6 3.5 0 5.8 3.4 4.5 6.8-1.7 4.5-9.2 9.2-9.2 9.2z" />
+                        </svg>
+                        <svg class="uv-like__svg uv-like__svg--filled" viewBox="0 0 24 24">
+                          <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+                        </svg>
+                      </span>
+                    </label>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <!-- Expanded 8 -->
+            <article class="menu-card" data-category="beans" data-item-id="guji-bag" hidden>
+              <div class="card-media">
+                <img
+                  src="./assets/hero-beans.jpg"
+                  alt="Freshly roasted Guji Lot 14 whole bean coffee in copper tray"
+                  width="640"
+                  height="480"
+                  loading="lazy"
+                />
+                <span class="card-origin-badge">Whole Bean · 250g</span>
+                <span class="card-rating-badge" aria-label="Rated 5.0 out of 5">
+                  <svg width="13" height="13" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                    <path d="M8 1.4l2.06 4.18 4.61.67-3.33 3.25.79 4.59L8 11.92l-4.13 2.17.79-4.59L1.33 6.25l4.61-.67L8 1.4z" />
+                  </svg>
+                  5.0
+                </span>
+              </div>
+              <div class="card-body">
+                <h3 class="card-title">Guji Lot 14 Whole Bean Bag</h3>
+                <p class="card-desc">Roasted at 06:00 and nitrogen-flushed for home V60, AeroPress, or light espresso.</p>
+                <div class="card-footer">
+                  <div class="card-price-group">
+                    <span class="card-price">$19.50</span>
+                    <span class="card-format">250g Valve Bag</span>
+                  </div>
+                  <div class="card-footer-actions">
+                    <button type="button" class="btn-card-select" data-quick-select="Guji Lot 14 Whole Bean Bag">Quick Add</button>
+                    <!-- From Uiverse.io by SalladShooter - https://uiverse.io/SalladShooter/hot-rattlesnake-30 -->
+                    <!-- MIT License, Copyright (c) SalladShooter (SalladShooter) -->
+                    <label class="uv-like" aria-label="Favorite Guji Lot 14 Whole Bean Bag">
+                      <input type="checkbox" class="uv-like__input" data-like-id="guji-bag" />
+                      <span class="uv-like__icon" aria-hidden="true">
+                        <svg class="uv-like__svg uv-like__svg--outline" viewBox="0 0 24 24">
+                          <path d="M12 20.5s-7.5-4.7-9.2-9.2C1.5 7.9 3.8 4.5 7.3 4.5c2 0 3.7 1.1 4.7 2.6 1-1.5 2.7-2.6 4.7-2.6 3.5 0 5.8 3.4 4.5 6.8-1.7 4.5-9.2 9.2-9.2 9.2z" />
+                        </svg>
+                        <svg class="uv-like__svg uv-like__svg--filled" viewBox="0 0 24 24">
+                          <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+                        </svg>
+                      </span>
+                    </label>
+                  </div>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <p class="menu-empty" id="menu-empty" hidden>
+            No favorite cups saved yet. Click the heart on any roast card above to build your morning tray.
+          </p>
+        </div>
+      </section>
+
+      <!-- 3. Why Choose Us / Craft Strip (4 Columns on #FAF6F0) -->
+      <section id="craft" class="craft-section" aria-labelledby="craft-heading">
+        <div class="cl-container">
+          <div class="center-header">
+            <h2 id="craft-heading" class="section-heading" data-kinetic-split>
+              Crafted for Clarity &amp; <span class="text-terracotta">Calm Hospitality</span>
+            </h2>
+            <p class="section-subcopy" data-animate="reveal">
+              Every detail from green bean moisture testing to water mineralization shapes the sweetness in your cup.
+            </p>
+          </div>
+
+          <div class="craft-grid" data-animate="stagger">
+            <article class="craft-feature" data-animate-item>
+              <div class="craft-head">
+                <svg class="craft-glyph" width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <circle cx="12" cy="12" r="7.5" stroke="currentColor" stroke-width="1.7" />
+                  <path d="M12 8v4l3 2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" />
+                </svg>
+                <h3>Small-Batch Roasting</h3>
+              </div>
+              <p>Morning 12kg air-roast profiles keep floral aromatics crisp and free of bitter char.</p>
+            </article>
+
+            <article class="craft-feature" data-animate-item>
+              <div class="craft-head">
+                <svg class="craft-glyph" width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M12 3v18M5 10c0-3.5 3.1-6 7-6s7 2.5 7 6-3.1 6-7 6-7-2.5-7-6z" stroke="currentColor" stroke-width="1.7" />
+                </svg>
+                <h3>Direct-Trade Lots</h3>
+              </div>
+              <p>Seasonal harvests bought directly from partner washing stations in Ethiopia, Colombia, and Kenya.</p>
+            </article>
+
+            <article class="craft-feature" data-animate-item>
+              <div class="craft-head">
+                <svg class="craft-glyph" width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M12 3.5c3.5 4.4 6 7.8 6 11a6 6 0 11-12 0c0-3.2 2.5-6.6 6-11z" stroke="currentColor" stroke-width="1.7" />
+                </svg>
+                <h3>Precision Extraction</h3>
+              </div>
+              <p>Custom magnesium-buffered water at 93.5 C paired with refractometer-verified pour-over recipes.</p>
+            </article>
+
+            <article class="craft-feature" data-animate-item>
+              <div class="craft-head">
+                <svg class="craft-glyph" width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <rect x="4" y="6" width="16" height="12" rx="2.5" stroke="currentColor" stroke-width="1.7" />
+                  <path d="M8 10h8M8 14h5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" />
+                </svg>
+                <h3>Calm Table Space</h3>
+              </div>
+              <p>Sunlit travertine seating and unhurried counter tastings designed for quiet morning reading.</p>
+            </article>
+          </div>
+
+          <!-- Draggable + Inertia Tasting Flight Showcase -->
+          <div class="flight-showcase" id="tasting-flight" data-animate="reveal">
+            <div class="flight-header">
+              <div>
+                <h3 id="flight-heading" class="flight-heading">
+                  Drag the Morning <span class="text-terracotta">Tasting Flight</span>
+                </h3>
+                <p class="flight-subcopy">
+                  Drag horizontally across today’s micro-lot samples or step with the controls to inspect altitude,
+                  roast level, and cupping notes.
+                </p>
+              </div>
+
+              <div class="flight-controls">
+                <span class="flight-status" id="flight-status" aria-live="polite">Sample 1 / 5 · Drag or Slide</span>
+                <button type="button" class="flight-nav-btn" id="flight-prev-btn" aria-label="Previous tasting sample">
+                  <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                    <path d="M10 3.5L5.5 8 10 12.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </button>
+                <button type="button" class="flight-nav-btn" id="flight-next-btn" aria-label="Next tasting sample">
+                  <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                    <path d="M6 3.5L10.5 8 6 12.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+
+            <div
+              class="flight-viewport"
+              id="flight-viewport"
+              tabindex="0"
+              role="region"
+              aria-labelledby="flight-heading"
+              aria-roledescription="carousel"
+            >
+              <div class="flight-track" id="flight-track">
+                <article class="flight-card">
+                  <div class="flight-card__media">
+                    <img
+                      src="./assets/menu-guji.jpg"
+                      alt="Ethiopia Guji Highland filter pour-over sample"
+                      width="640"
+                      height="400"
+                      loading="eager"
+                      draggable="false"
+                    />
+                  </div>
+                  <div class="flight-card__body">
+                    <div class="flight-card__meta">
+                      <span class="flight-lot-tag">Lot 14 · 2,150m</span>
+                      <span class="flight-score">91.5 pts</span>
+                    </div>
+                    <h4 class="flight-card__title">Ethiopia Guji Highland</h4>
+                    <p class="flight-card__notes">Bergamot blossom, white peach, and silken honeyed chamomile.</p>
+                    <div class="flight-roast-row">
+                      <span>Light Roast</span>
+                      <span class="flight-roast-bar" aria-hidden="true"><span style="--roast-fill: 32%;"></span></span>
+                    </div>
+                    <div class="flight-card__footer">
+                      <span class="flight-dose">18g · 93°C</span>
+                      <button type="button" class="btn-card-select" data-clickable="true" data-quick-select="Ethiopia Guji Pour-Over">
+                        Reserve Flight
+                      </button>
+                    </div>
+                  </div>
+                </article>
+
+                <article class="flight-card">
+                  <div class="flight-card__media">
+                    <img
+                      src="./assets/hero-pourover.jpg"
+                      alt="Kenya Nyeri Peaberry V60 glass carafe sample"
+                      width="640"
+                      height="400"
+                      loading="eager"
+                      draggable="false"
+                    />
+                  </div>
+                  <div class="flight-card__body">
+                    <div class="flight-card__meta">
+                      <span class="flight-lot-tag">AA Washed · 1,920m</span>
+                      <span class="flight-score">90.8 pts</span>
+                    </div>
+                    <h4 class="flight-card__title">Kenya Nyeri Peaberry</h4>
+                    <p class="flight-card__notes">Red currant, ruby grapefruit zest, and crisp cane sweetness.</p>
+                    <div class="flight-roast-row">
+                      <span>Light-Med</span>
+                      <span class="flight-roast-bar" aria-hidden="true"><span style="--roast-fill: 45%;"></span></span>
+                    </div>
+                    <div class="flight-card__footer">
+                      <span class="flight-dose">18g · 94°C</span>
+                      <button type="button" class="btn-card-select" data-clickable="true" data-quick-select="Kenya Nyeri V60 Flight">
+                        Reserve Flight
+                      </button>
+                    </div>
+                  </div>
+                </article>
+
+                <article class="flight-card">
+                  <div class="flight-card__media">
+                    <img
+                      src="./assets/menu-cortado.jpg"
+                      alt="Colombia Huila Honey espresso cortado sample"
+                      width="640"
+                      height="400"
+                      loading="eager"
+                      draggable="false"
+                    />
+                  </div>
+                  <div class="flight-card__body">
+                    <div class="flight-card__meta">
+                      <span class="flight-lot-tag">Honey · 1,850m</span>
+                      <span class="flight-score">89.6 pts</span>
+                    </div>
+                    <h4 class="flight-card__title">Colombia Huila Honey</h4>
+                    <p class="flight-card__notes">Toasted almond, wildflower blossom honey, and Ceylon spice.</p>
+                    <div class="flight-roast-row">
+                      <span>Medium</span>
+                      <span class="flight-roast-bar" aria-hidden="true"><span style="--roast-fill: 58%;"></span></span>
+                    </div>
+                    <div class="flight-card__footer">
+                      <span class="flight-dose">19g · 93°C</span>
+                      <button type="button" class="btn-card-select" data-clickable="true" data-quick-select="Honey Cinnamon Cortado">
+                        Reserve Flight
+                      </button>
+                    </div>
+                  </div>
+                </article>
+
+                <article class="flight-card">
+                  <div class="flight-card__media">
+                    <img
+                      src="./assets/menu-tonic.jpg"
+                      alt="Panama Boquete Cascara cold steep spritz sample"
+                      width="640"
+                      height="400"
+                      loading="eager"
+                      draggable="false"
+                    />
+                  </div>
+                  <div class="flight-card__body">
+                    <div class="flight-card__meta">
+                      <span class="flight-lot-tag">Sun-Dried · 1,780m</span>
+                      <span class="flight-score">90.2 pts</span>
+                    </div>
+                    <h4 class="flight-card__title">Panama Boquete Cascara</h4>
+                    <p class="flight-card__notes">Hibiscus petal, candied yuzu peel, and sparkling spring clarity.</p>
+                    <div class="flight-roast-row">
+                      <span>Light Roast</span>
+                      <span class="flight-roast-bar" aria-hidden="true"><span style="--roast-fill: 40%;"></span></span>
+                    </div>
+                    <div class="flight-card__footer">
+                      <span class="flight-dose">16g · Cold</span>
+                      <button type="button" class="btn-card-select" data-clickable="true" data-quick-select="Cold Steeped Cascara Spritz">
+                        Reserve Flight
+                      </button>
+                    </div>
+                  </div>
+                </article>
+
+                <article class="flight-card">
+                  <div class="flight-card__media">
+                    <img
+                      src="./assets/hero-beans.jpg"
+                      alt="Roaster's Morning Reserve freshly cooled whole coffee beans"
+                      width="640"
+                      height="400"
+                      loading="eager"
+                      draggable="false"
+                    />
+                  </div>
+                  <div class="flight-card__body">
+                    <div class="flight-card__meta">
+                      <span class="flight-lot-tag">Whole Bean · 250g</span>
+                      <span class="flight-score">92.0 pts</span>
+                    </div>
+                    <h4 class="flight-card__title">Roaster’s Morning Reserve</h4>
+                    <p class="flight-card__notes">Cacao nibs, caramel fig, and velvet apricot finish roasted at 06:00.</p>
+                    <div class="flight-roast-row">
+                      <span>Medium</span>
+                      <span class="flight-roast-bar" aria-hidden="true"><span style="--roast-fill: 68%;"></span></span>
+                    </div>
+                    <div class="flight-card__footer">
+                      <span class="flight-dose">250g · Sealed</span>
+                      <button type="button" class="btn-card-select" data-clickable="true" data-quick-select="Guji Lot 14 Whole Bean Bag">
+                        Reserve Flight
+                      </button>
+                    </div>
+                  </div>
+                </article>
+              </div>
+            </div>
+
+            <div class="flight-meter" aria-hidden="true">
+              <div class="flight-meter__fill" id="flight-progress-fill"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. Testimonials + Interactive 5-Star Rating & Member Auth Card (#E8DED1) -->
+      <section id="reviews" class="reviews-section" aria-labelledby="reviews-heading">
+        <div class="cl-container">
+          <div class="center-header">
+            <h2 id="reviews-heading" class="section-heading" data-kinetic-split>
+              Voices From Our <span class="text-terracotta">Morning Bar</span>
+            </h2>
+            <p class="section-subcopy" data-animate="reveal">
+              Leave a 5-star tasting note or join the Caffea Lumina Roastery Club for weekly micro-lot drops.
+            </p>
+          </div>
+
+          <div class="testimonials-grid" id="testimonials-grid" data-animate="stagger">
+            <blockquote class="review-card" data-animate-item>
+              <div>
+                <div class="review-stars">5.0 / 5.0 · Ethiopia Guji</div>
+                <p class="review-quote">
+                  “The Guji pour-over tasted like fresh bergamot tea and white peach—cleanest cup in the city.”
+                </p>
+              </div>
+              <footer class="review-author">
+                <strong>Hannah Lindqvist</strong>
+                <span>Architect · Regular Morning Guest</span>
+              </footer>
+            </blockquote>
+
+            <blockquote class="review-card" data-animate-item>
+              <div>
+                <div class="review-stars">5.0 / 5.0 · Honey Cortado</div>
+                <p class="review-quote">
+                  “Warm morning sun across the oak bar and a honey cinnamon cortado dialed to perfection every single time.”
+                </p>
+              </div>
+              <footer class="review-author">
+                <strong>David Morales</strong>
+                <span>Ceramicist · Courtyard Neighbor</span>
+              </footer>
+            </blockquote>
+
+            <blockquote class="review-card" data-animate-item>
+              <div>
+                <div class="review-stars">4.9 / 5.0 · Yuzu Tonic</div>
+                <p class="review-quote">
+                  “The iced yuzu espresso tonic has zero bitterness—bright, sparkling, and effortlessly balanced.”
+                </p>
+              </div>
+              <footer class="review-author">
+                <strong>Claire Takahashi</strong>
+                <span>Roastery Club Member</span>
+              </footer>
+            </blockquote>
+          </div>
+
+          <div class="community-grid">
+            <!-- Interactive Guest Review Card with Uiverse 5-Star Radio (elijahgummer/young-horse-7) -->
+            <div class="guest-review-box" data-animate="reveal">
+              <div>
+                <h3 class="guest-review-title">Rate Today’s Tasting</h3>
+                <p class="guest-review-sub">Share your impression from the counter—your review appears immediately above.</p>
+              </div>
+
+              <div class="rating-row">
+                <!-- From Uiverse.io by elijahgummer - https://uiverse.io/elijahgummer/young-horse-7 -->
+                <!-- MIT License, Copyright (c) elijahgummer (Elijah W Gummer) -->
+                <div class="uv-star-rating" role="radiogroup" aria-label="Star rating">
+                  <input value="5" name="guest-rating" id="uv-star-5" type="radio" class="uv-star-input" checked />
+                  <label for="uv-star-5" class="uv-star-label" aria-label="5 stars">
+                    <svg class="uv-star-svg" viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M12 2.4l2.92 5.91 6.53.95-4.72 4.6 1.11 6.5L12 17.29l-5.84 3.07 1.11-6.5-4.72-4.6 6.53-.95L12 2.4z" />
+                    </svg>
+                  </label>
+
+                  <input value="4" name="guest-rating" id="uv-star-4" type="radio" class="uv-star-input" />
+                  <label for="uv-star-4" class="uv-star-label" aria-label="4 stars">
+                    <svg class="uv-star-svg" viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M12 2.4l2.92 5.91 6.53.95-4.72 4.6 1.11 6.5L12 17.29l-5.84 3.07 1.11-6.5-4.72-4.6 6.53-.95L12 2.4z" />
+                    </svg>
+                  </label>
+
+                  <input value="3" name="guest-rating" id="uv-star-3" type="radio" class="uv-star-input" />
+                  <label for="uv-star-3" class="uv-star-label" aria-label="3 stars">
+                    <svg class="uv-star-svg" viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M12 2.4l2.92 5.91 6.53.95-4.72 4.6 1.11 6.5L12 17.29l-5.84 3.07 1.11-6.5-4.72-4.6 6.53-.95L12 2.4z" />
+                    </svg>
+                  </label>
+
+                  <input value="2" name="guest-rating" id="uv-star-2" type="radio" class="uv-star-input" />
+                  <label for="uv-star-2" class="uv-star-label" aria-label="2 stars">
+                    <svg class="uv-star-svg" viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M12 2.4l2.92 5.91 6.53.95-4.72 4.6 1.11 6.5L12 17.29l-5.84 3.07 1.11-6.5-4.72-4.6 6.53-.95L12 2.4z" />
+                    </svg>
+                  </label>
+
+                  <input value="1" name="guest-rating" id="uv-star-1" type="radio" class="uv-star-input" />
+                  <label for="uv-star-1" class="uv-star-label" aria-label="1 star">
+                    <svg class="uv-star-svg" viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M12 2.4l2.92 5.91 6.53.95-4.72 4.6 1.11 6.5L12 17.29l-5.84 3.07 1.11-6.5-4.72-4.6 6.53-.95L12 2.4z" />
+                    </svg>
+                  </label>
+                </div>
+
+                <span class="rating-live-label" id="rating-live-label">5 / 5 Stars Selected</span>
+              </div>
+
+              <form id="guest-review-form" class="guest-review-form" novalidate>
+                <div class="field-group">
+                  <label for="rev-name">Your Name</label>
+                  <input type="text" id="rev-name" name="name" required placeholder="e.g. Nora Patel" />
+                  <span class="field-error" id="rev-name-error" role="alert"></span>
+                </div>
+
+                <div class="field-group">
+                  <label for="rev-note">Tasting Impression</label>
+                  <textarea id="rev-note" name="note" rows="3" required placeholder="Share notes on your pour-over, espresso, or morning visit..."></textarea>
+                  <span class="field-error" id="rev-note-error" role="alert"></span>
+                </div>
+
+                <!-- From Uiverse.io by Voxybuns - https://uiverse.io/Voxybuns/lucky-fireant-71 -->
+                <!-- MIT License, Copyright (c) Voxybuns -->
+                <button type="submit" class="uv-btn-push" id="submit-review-btn">
+                  <span class="uv-btn-push__top">Post Tasting Note</span>
+                </button>
+                <p class="form-status" id="rev-form-status" aria-live="polite"></p>
+              </form>
+            </div>
+
+            <!-- From Uiverse.io by D3OXY - https://uiverse.io/D3OXY/short-panther-37 -->
+            <!-- MIT License, Copyright (c) https://uiverse.io/andrew-demchenk0/little-treefrog-9, D3OXY (Ishan) -->
+            <form class="uv-auth-form" id="uv-member-form" novalidate data-animate="reveal">
+              <p class="uv-auth-title">
+                Roastery Club Sign In
+                <span>Access fresh micro-lot releases &amp; saved pours</span>
+              </p>
+
+              <button type="button" class="uv-auth-oauth-btn" data-oauth-provider="Google">
+                <svg class="uv-auth-icon" viewBox="0 0 24 24" aria-hidden="true">
+                  <path
+                    fill="currentColor"
+                    d="M21.8 12.23c0-.72-.06-1.41-.18-2.08H12v3.94h5.49a4.7 4.7 0 01-2.04 3.08v2.56h3.3c1.93-1.78 3.05-4.4 3.05-7.5zM12 22c2.75 0 5.06-.91 6.75-2.47l-3.3-2.56c-.91.61-2.08.97-3.45.97-2.65 0-4.9-1.79-5.7-4.2H2.89v2.64A10 10 0 0012 22zM6.3 13.74a6.01 6.01 0 010-3.48V7.62H2.89a10 10 0 000 8.76l3.41-2.64zM12 6.06c1.5 0 2.84.52 3.9 1.52l2.92-2.92A9.96 9.96 0 0012 2 10 10 0 002.89 7.62l3.41 2.64c.8-2.41 3.05-4.2 5.7-4.2z"
+                  />
+                </svg>
+                <span>Continue with Google</span>
+              </button>
+
+              <button type="button" class="uv-auth-oauth-btn" data-oauth-provider="Facebook">
+                <svg class="uv-auth-icon" viewBox="0 0 24 24" aria-hidden="true">
+                  <path
+                    fill="currentColor"
+                    d="M22 12.06C22 6.5 17.52 2 12 2S2 6.5 2 12.06c0 5.02 3.66 9.18 8.44 9.94v-7.03H7.9v-2.91h2.54V9.85c0-2.52 1.49-3.91 3.78-3.91 1.09 0 2.24.2 2.24.2v2.47H15.2c-1.24 0-1.63.78-1.63 1.57v1.88h2.77l-.44 2.91h-2.33V22C18.34 21.24 22 17.08 22 12.06z"
+                  />
+                </svg>
+                <span>Continue with Facebook</span>
+              </button>
+
+              <div class="uv-auth-separator">
+                <div></div>
+                <span>OR</span>
+                <div></div>
+              </div>
+
+              <label class="skip-link" for="club-email">Member Email</label>
+              <input
+                type="email"
+                id="club-email"
+                name="email"
+                class="uv-auth-input"
+                placeholder="you@domain.com"
+                autocomplete="email"
+                required
+              />
+              <span class="field-error" id="club-email-error" role="alert"></span>
+
+              <button type="submit" class="uv-auth-submit" id="club-submit-btn">
+                Continue with Email
+              </button>
+              <p class="form-status" id="club-form-status" aria-live="polite"></p>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. Centered Conversion CTA Banner (#FAF6F0) -->
+      <section id="cta" class="cta-section" aria-labelledby="cta-heading">
+        <div class="cl-container">
+          <div class="cta-banner" data-animate="reveal">
+            <h2 id="cta-heading" class="cta-heading" data-kinetic-split>
+              Order Freshly Roasted <span class="text-terracotta">Morning Lots</span>
+            </h2>
+            <p class="cta-copy">
+              Reserve your favorite single-origin carafe at the table or order whole beans roasted every morning at
+              06:00.
+            </p>
+
+            <div class="cta-buttons">
+              <!-- From Uiverse.io by cssbuttons-io - https://uiverse.io/cssbuttons-io/stale-rattlesnake-87 -->
+              <!-- MIT License, Copyright (c) cssbuttons-io (cssbuttons.io) -->
+              <button
+                type="button"
+                class="uv-btn-lift"
+                id="cta-order-btn"
+                aria-haspopup="dialog"
+                aria-controls="order-drawer"
+                aria-expanded="false"
+              >
+                Order Now
+              </button>
+
+              <a class="cl-arrow-btn" href="#menu" data-gsap-scroll>
+                <span class="cl-arrow-btn__disc" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                    <path d="M6 3.5l4.5 4.5L6 12.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </span>
+                <span class="cl-arrow-btn__label">Explore Menu</span>
+              </a>
+            </div>
+
+            <ul class="trust-badges">
+              <li>
+                <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <path d="M5 10.5l3.2 3.2L15.5 6.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+                <span>Freshly Roasted Daily</span>
+              </li>
+              <li>
+                <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <path d="M5 10.5l3.2 3.2L15.5 6.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+                <span>Direct-Trade Micro-Lots</span>
+              </li>
+              <li>
+                <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <path d="M5 10.5l3.2 3.2L15.5 6.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+                <span>Sunlit Barista Service</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- 6. Dark Espresso Footer (#2B2420) with Uiverse Social Tooltips (Facebook, LinkedIn, Instagram, YouTube) -->
+    <footer id="visit" class="site-footer">
+      <div class="cl-container">
+        <div class="footer-grid">
+          <div>
+            <a class="footer-wordmark" href="#hero">Caffea Lumina</a>
+            <p class="footer-about">
+              418 Sunlit Courtyard · Roastery &amp; Daylight Tasting Room. Open Tuesday – Sunday, 07:30 – 18:00.
+            </p>
+
+            <!-- From Uiverse.io by wilsondesouza - https://uiverse.io/wilsondesouza/brave-earwig-75 -->
+            <!-- MIT License, Copyright (c) PriyanshuGupta28 (Priyanshu Gupta), wilsondesouza (Wilson Souza) -->
+            <ul class="uv-social-list" aria-label="Caffea Lumina social channels">
+              <li class="uv-social-item">
+                <a href="#visit" class="uv-social-link" data-social="facebook" aria-label="Facebook">
+                  <span class="uv-social-filled" aria-hidden="true"></span>
+                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M22 12.06C22 6.5 17.52 2 12 2S2 6.5 2 12.06c0 5.02 3.66 9.18 8.44 9.94v-7.03H7.9v-2.91h2.54V9.85c0-2.52 1.49-3.91 3.78-3.91 1.09 0 2.24.2 2.24.2v2.47H15.2c-1.24 0-1.63.78-1.63 1.57v1.88h2.77l-.44 2.91h-2.33V22C18.34 21.24 22 17.08 22 12.06z" />
+                  </svg>
+                </a>
+                <span class="uv-social-tooltip" role="tooltip">Facebook</span>
+              </li>
+
+              <li class="uv-social-item">
+                <a href="#visit" class="uv-social-link" data-social="linkedin" aria-label="LinkedIn">
+                  <span class="uv-social-filled" aria-hidden="true"></span>
+                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M6.94 8.5H3.56V19.5h3.38V8.5zM5.25 3.5a1.96 1.96 0 100 3.92 1.96 1.96 0 000-3.92zM20.44 13.02c0-3.03-1.62-4.44-3.78-4.44-1.74 0-2.52.96-2.96 1.63V8.5h-3.38c.04.96 0 11 0 11h3.38v-6.14c0-.33.02-.66.12-.89.26-.66.86-1.34 1.86-1.34 1.31 0 1.84 1 1.84 2.47v5.9h3.38l-.46-6.48z" />
+                  </svg>
+                </a>
+                <span class="uv-social-tooltip" role="tooltip">LinkedIn</span>
+              </li>
+
+              <li class="uv-social-item">
+                <a href="#visit" class="uv-social-link" data-social="instagram" aria-label="Instagram">
+                  <span class="uv-social-filled" aria-hidden="true"></span>
+                  <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <rect x="3" y="3" width="18" height="18" rx="5" stroke="currentColor" stroke-width="1.7" />
+                    <circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.7" />
+                    <circle cx="17.2" cy="6.8" r="1.1" fill="currentColor" />
+                  </svg>
+                </a>
+                <span class="uv-social-tooltip" role="tooltip">Instagram</span>
+              </li>
+
+              <li class="uv-social-item">
+                <a href="#visit" class="uv-social-link" data-social="youtube" aria-label="YouTube">
+                  <span class="uv-social-filled" aria-hidden="true"></span>
+                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M21.58 7.19a2.75 2.75 0 00-1.94-1.95C17.93 4.78 12 4.78 12 4.78s-5.93 0-7.64.46A2.75 2.75 0 002.42 7.2 28.8 28.8 0 002 12a28.8 28.8 0 00.42 4.81 2.75 2.75 0 001.94 1.95c1.71.46 7.64.46 7.64.46s5.93 0 7.64-.46a2.75 2.75 0 001.94-1.95A28.8 28.8 0 0022 12a28.8 28.8 0 00-.42-4.81zM10 15.1V8.9l5.35 3.1L10 15.1z" />
+                  </svg>
+                </a>
+                <span class="uv-social-tooltip" role="tooltip">YouTube</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h3>Roastery</h3>
+            <ul>
+              <li><a href="#menu" data-gsap-scroll>Single-Origin Lots</a></li>
+              <li><a href="#craft" data-gsap-scroll>Air-Roast Profiles</a></li>
+              <li><a href="#reviews" data-gsap-scroll>Roastery Club</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h3>Cafe</h3>
+            <ul>
+              <li><a href="#menu" data-gsap-scroll>Seasonal Menu</a></li>
+              <li><a href="#hero" data-gsap-scroll>Morning Bar</a></li>
+              <li><a href="#reviews" data-gsap-scroll>Guest Notes</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h3>Support</h3>
+            <ul>
+              <li><a href="#visit" id="footer-order-link">Order &amp; Table Brief</a></li>
+              <li><a href="#cta" data-gsap-scroll>Wholesale Inquiry</a></li>
+              <li><a href="#hero">Return to Top (Lenis)</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <span>&copy; 2026 Caffea Lumina Roastery. All rights reserved.</span>
+          <span>418 Sunlit Courtyard · Gambarino Editorial Type</span>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Slide-Over Order & Table Drawer (data-lenis-prevent) -->
+    <aside
+      id="order-drawer"
+      class="drawer-overlay"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="drawer-heading"
+      hidden
+    >
+      <div class="drawer-backdrop" id="drawer-backdrop" tabindex="-1"></div>
+      <div class="drawer-panel">
+        <div class="drawer-header">
+          <div>
+            <h2 id="drawer-heading" class="drawer-title">Order &amp; Table Request</h2>
+            <p class="drawer-subtitle">Reserve a tasting seat or schedule fresh roasted bag pickup</p>
+          </div>
+          <button type="button" class="btn-close-drawer" id="close-drawer-btn" aria-label="Close order drawer">
+            <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <line x1="4" y1="4" x2="16" y2="16" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" />
+              <line x1="16" y1="4" x2="4" y2="16" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" />
+            </svg>
+          </button>
+        </div>
+
+        <div class="drawer-scroll" id="drawer-scroll" data-lenis-prevent tabindex="0" aria-label="Order details">
+          <div class="saved-summary">
+            <span class="saved-summary-label">Favorited Cups</span>
+            <p class="saved-summary-list" id="drawer-saved-list">No favorites checked yet — tap any heart on the menu.</p>
+          </div>
+
+          <form id="drawer-order-form" class="drawer-form" novalidate>
+            <div class="field-group">
+              <label for="ord-name">Full Name</label>
+              <input type="text" id="ord-name" name="name" autocomplete="name" required placeholder="e.g. Hannah Lindqvist" />
+              <span class="field-error" id="ord-name-error" role="alert"></span>
+            </div>
+
+            <div class="field-group">
+              <label for="ord-email">Email Address</label>
+              <input type="email" id="ord-email" name="email" autocomplete="email" required placeholder="hannah@domain.com" />
+              <span class="field-error" id="ord-email-error" role="alert"></span>
+            </div>
+
+            <div class="form-row-two">
+              <div class="field-group">
+                <label for="ord-prep">Prep / Time</label>
+                <select id="ord-prep" name="prep">
+                  <option value="08:30 AM">08:30 AM</option>
+                  <option value="10:00 AM" selected>10:00 AM</option>
+                  <option value="01:30 PM">01:30 PM</option>
+                  <option value="Whole Bean">Whole Bean Bag</option>
+                </select>
+              </div>
+
+              <div class="field-group">
+                <label for="ord-size">Size / Guests</label>
+                <select id="ord-size" name="size">
+                  <option value="1 Cup">1 Cup</option>
+                  <option value="2 Cups" selected>2 Cups</option>
+                  <option value="4 Guests">4 Guests</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="field-group">
+              <label for="ord-item">Signature Selection</label>
+              <select id="ord-item" name="item">
+                <option value="Ethiopia Guji Pour-Over">Ethiopia Guji Pour-Over</option>
+                <option value="Honey Cinnamon Cortado">Honey Cinnamon Cortado</option>
+                <option value="Iced Espresso Yuzu Tonic">Iced Espresso Yuzu Tonic</option>
+                <option value="Cardamom Velvet Oat Latte">Cardamom Velvet Oat Latte</option>
+                <option value="Kenya Nyeri V60 Flight">Kenya Nyeri V60 Flight</option>
+                <option value="Velvet Crema House Double">Velvet Crema House Double</option>
+                <option value="Cold Steeped Cascara Spritz">Cold Steeped Cascara Spritz</option>
+                <option value="Guji Lot 14 Whole Bean Bag">Guji Lot 14 Whole Bean Bag</option>
+              </select>
+            </div>
+
+            <div class="field-group">
+              <label for="ord-notes">Grind or Seating Notes</label>
+              <textarea id="ord-notes" name="notes" rows="3" placeholder="Whole bean, V60 grind, or sunny courtyard table..."></textarea>
+            </div>
+
+            <!-- From Uiverse.io by Voxybuns - https://uiverse.io/Voxybuns/lucky-fireant-71 -->
+            <!-- MIT License, Copyright (c) Voxybuns -->
+            <button type="submit" class="uv-btn-push" id="ord-submit-btn">
+              <span class="uv-btn-push__top">Confirm Order &amp; Table</span>
+            </button>
+            <p class="form-status" id="ord-form-status" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+    </aside>
+
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>
